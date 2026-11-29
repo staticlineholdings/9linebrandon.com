@@ -1322,11 +1322,14 @@ section[id]{scroll-margin-top:70px}
 <section id="book" style="padding-top:10px"><div class="wrap">
   <div class="formwrap">
     <a id="bookBack" class="ap-back" href="#artists" style="display:none;margin-bottom:14px">← Back to artist page</a>
-    <div class="sec-head" style="margin-bottom:18px"><p class="kicker">Free · In person · No pressure</p><h2>Book your free consult</h2><p>Fastest route, honestly? Just walk in — look around and we do the consult right then, no appointment needed. This form is for folks who'd rather lock a time: drop your number and a line about your idea, we'll reach out and set that time, and you get your price range and plan in person. Not sure which artist you want? Pick "match me" — figuring that out is our job, not yours. Want it moving faster? Call or text right after you send this.</p></div>
+    <div class="sec-head" style="margin-bottom:18px"><p class="kicker">Free · In person · No pressure</p><h2>Book your free consult</h2><p>Fastest route, honestly? Just walk in — look around and we do the consult right then, no appointment needed. This form is for folks who'd rather lock a time: drop your email, number and a line about your idea, we'll reach out and set that time, and you get your price range and plan in person. Not sure which artist you want? Pick "match me" — figuring that out is our job, not yours. Want it moving faster? Call or text right after you send this.</p></div>
     <form id="consultForm" novalidate>
       <div class="row">
         <div><label for="fname">First name *</label><input id="fname" name="fname" autocomplete="name" required placeholder="Your name" aria-describedby="err-fname"><p class="field-err" id="err-fname">We just need your first name so we know who we're talking to.</p></div>
-        <div><label for="phone">Phone * — this is how we reply</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(813) 555-0123" aria-describedby="err-phone"><p class="field-err" id="err-phone">Add your phone number — that's how the shop replies to you.</p></div>
+        <div><label for="phone">Phone *</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(813) 555-0123" aria-describedby="err-phone"><p class="field-err" id="err-phone">Add your phone number so we can reach you about your consult.</p></div>
+      </div>
+      <div>
+        <div><label for="email">Email *</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="you@example.com" aria-describedby="err-email"><p class="field-err" id="err-email">Add your email — we keep everything in one thread there, references included.</p></div>
       </div>
       <div class="row">
         <div><label for="artist">Artist preference</label><select id="artist" name="artist"><option value="">No preference — match me</option><option>T (Booking Jan/Feb)</option><option>Justin Giacobbi</option><option>Daniella Foster</option><option>Ricardo</option><option>Matt Eckenroth</option><option>Crew / soonest available</option></select></div>
@@ -1360,7 +1363,7 @@ section[id]{scroll-margin-top:70px}
     </form>
     <div class="success" id="formSuccess" role="status">
       <h3 style="font-size:22px;margin-bottom:8px">Got it — you're in the queue ✓</h3>
-      <p style="color:var(--muted)">We'll reach out at the number you gave us. Want to lock it faster?</p>
+      <p style="color:var(--muted)">We'll reach out by email — check the address you gave us. Want to lock it faster?</p>
       <p id="refSuccessNote" style="color:var(--muted);margin-top:10px;display:none"></p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
         <a class="btn btn-red" href="tel:+18132303544">📞 Tap to Call (813) 230-3544</a>
@@ -2005,16 +2008,16 @@ if(refInput){
     renderRefThumbs();
   });
 }
-// Consult form — validates, shows success, drives to call/text (shop replies by phone).
+// Consult form — validates, shows success, drives to call/text (shop replies by email).
 // FORM_DELIVERY.endpoint sends the submission + reference
 // photos POST to the handler, which emails them to FORM_DELIVERY.inbox.
 /* Consult form draft — a half-filled form survives an accidental
-   close ON THIS DEVICE ONLY (localStorage): name / phone / artist /
-   style / placement / size / idea / day. Reference photos can't be
+   close ON THIS DEVICE ONLY (localStorage): name / phone / email /
+   artist / style / placement / size / idea / day. Reference photos can't be
    stored by the browser, so only the words are kept. The draft is
    cleared the moment a consult request goes through. */
 var DRAFT_KEY = '9line-brandon-consult-draft';
-var DRAFT_FIELDS = ['fname','phone','artist','style','placement','size','idea','day'];
+var DRAFT_FIELDS = ['fname','phone','email','artist','style','placement','size','idea','day'];
 var draftNote = document.getElementById('draftNote');
 function saveDraft(){
   try {
@@ -2048,24 +2051,26 @@ function markField(input, errId, ok){
   if(input){ input.classList.toggle('invalid', !ok); input.setAttribute('aria-invalid', ok ? 'false' : 'true'); }
   return ok;
 }
-[['fname','err-fname'],['phone','err-phone'],['idea','err-idea']].forEach(function(pair){
+[['fname','err-fname'],['phone','err-phone'],['email','err-email'],['idea','err-idea']].forEach(function(pair){
   var el = document.getElementById(pair[0]);
   if(el) el.addEventListener('input', function(){ if(el.value.trim()) markField(el, pair[1], true); });
 });
 document.getElementById('consultForm').addEventListener('submit', function(e){
   e.preventDefault();
   var form = this;
-  var nameEl = document.getElementById('fname'), phoneEl = document.getElementById('phone'), ideaEl = document.getElementById('idea');
+  var nameEl = document.getElementById('fname'), phoneEl = document.getElementById('phone'), emailEl = document.getElementById('email'), ideaEl = document.getElementById('idea');
   var name = nameEl.value.trim();
   var phone = phoneEl.value.trim();
+  var email = emailEl ? emailEl.value.trim() : '';
   var idea = ideaEl.value.trim();
   var err = document.getElementById('formError');
   var okName = markField(nameEl, 'err-fname', !!name);
   var okPhone = markField(phoneEl, 'err-phone', phone.replace(/\D/g,'').length >= 7);
+  var okEmail = markField(emailEl, 'err-email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email));
   var okIdea = markField(ideaEl, 'err-idea', !!idea);
-  if(!okName || !okPhone || !okIdea){
+  if(!okName || !okPhone || !okEmail || !okIdea){
     err.style.display = 'block';
-    var firstBad = !okName ? nameEl : (!okPhone ? phoneEl : ideaEl);
+    var firstBad = !okName ? nameEl : (!okPhone ? phoneEl : (!okEmail ? emailEl : ideaEl));
     firstBad.scrollIntoView({ behavior:'smooth', block:'center' });
     try { firstBad.focus({ preventScroll:true }); } catch(e2) {}
     return;
@@ -2094,6 +2099,7 @@ document.getElementById('consultForm').addEventListener('submit', function(e){
     fd.append('_subject', 'New Brandon consult request — ' + name);
     fd.append('_template', 'table');
     fd.append('_captcha', 'false');
+    if(email) fd.append('_replyto', email);
     fd.append('delivery_inbox', FORM_DELIVERY.inbox);
     fetch(FORM_DELIVERY.endpoint, { method:'POST', body:fd, headers:{ 'Accept':'application/json' } })
       .then(function(r){ showSuccess(r.ok); })
