@@ -552,11 +552,11 @@ footer .open-pill{color:#E4E4DC}
   .header-cta .btn{min-height:48px;white-space:nowrap}
 }
 
-/* ===== Full-sauce pass (2026-11-07) — Black Friday banner, quick
-   steps, style filter, reviews carousel, scroll motion. Same brand
-   system: charcoal stages, sage accents, Dosis caps, 5px corners. ===== */
+/* ===== Full-sauce pass (2026-11-07) — quick steps, style filter,
+   reviews carousel, scroll motion. Same brand system: charcoal
+   stages, sage accents, Dosis caps, 5px corners. ===== */
 
-/* Black Friday banner — slim charcoal strip above the header */
+/* Slim charcoal strip above the header (opening banner reuses it) */
 .bf-banner{background:#151210;color:#F1F1F1;border-bottom:2px solid var(--sage-line)}
 .bf-banner[hidden]{display:none}
 .bf-in{max-width:1180px;margin:0 auto;padding:10px 18px;display:flex;gap:8px 18px;flex-wrap:wrap;align-items:center;justify-content:center;text-align:center}
@@ -566,6 +566,12 @@ footer .open-pill{color:#E4E4DC}
 .bf-count{font-family:"Dosis",sans-serif;font-weight:700;letter-spacing:.08em;font-size:14.5px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:5px;padding:4px 10px;white-space:nowrap}
 .bf-link{font-family:"Dosis",sans-serif;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:13.5px;color:#fff;text-decoration:none;border-bottom:2px solid var(--sage);padding-bottom:1px;white-space:nowrap;min-height:32px;display:inline-flex;align-items:center}
 .bf-link:hover{color:var(--accent-lt)}
+
+/* Opening banner (v29, 2026-12-14) — strip under the header until opening */
+.open-banner{background:#151210;color:#F1F1F1;border-bottom:2px solid var(--sage-line)}
+.open-in{max-width:1180px;margin:0 auto;padding:10px 18px;display:flex;gap:8px 18px;flex-wrap:wrap;align-items:center;justify-content:center;text-align:center}
+.open-txt{font-size:15.5px}
+.open-txt strong{color:#fff}
 
 /* Quick steps — three-line version of How It Works, right under the hero */
 .quicksteps{background:var(--bg3);border-bottom:1px solid var(--line)}
@@ -703,19 +709,6 @@ section[id]{scroll-margin-top:70px}
 <body>
 <a class="skip-link" href="#book">Skip to booking</a>
 
-<!-- BLACK FRIDAY BANNER — real dates only: the BF20 / BF50 gift-card
-     codes run Fri Nov 27 → Mon Nov 30, 2026. The banner script at the
-     bottom of the page counts down to the start, flips to "ends Mon
-     Nov 30" while the deal is live, and hides it for good after. -->
-<div class="bf-banner" id="bfBanner" hidden>
-  <div class="bf-in">
-    <span class="bf-tag">Black Friday · Nov 27–30</span>
-    <span class="bf-txt" id="bfText"><strong>BF20</strong> — $20 off $100+ eGift cards · <strong>BF50</strong> — $50 off $250+ eGift cards</span>
-    <span class="bf-count" id="bfCount" role="timer">…</span>
-    <a class="bf-link" href="https://shop9linetattoo.com" target="_blank" rel="noopener">Grab a gift card ↗</a>
-  </div>
-</div>
-
 <header>
   <div class="header-in">
     <a class="logo" href="#top"><img src="assets/logo-9line.png" alt="9 Line Tattoo® logo" width="1563" height="1250"><span class="logo-txt">9 Line <span>Tattoo®</span><small>Brandon · Florida</small></span></a>
@@ -732,6 +725,15 @@ section[id]{scroll-margin-top:70px}
     <a href="#work">Our Work</a><a href="#artists">Artists</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#visit">Visit</a>
   </nav>
 </header>
+
+<!-- OPENING BANNER (v29) — Brandon opens January 2027; until then the
+     consult form is the booking path for opening month. -->
+<div class="open-banner" role="note">
+  <div class="open-in">
+    <span class="open-txt"><strong>Opening January 2027</strong> — now booking consults for opening month.</span>
+    <a class="bf-link" href="#book">Book Ahead — Free Consult</a>
+  </div>
+</div>
 
 <main id="top">
 <!-- HERO — logo lockup, headline, veteran-owned line, Book/Call CTAs,
@@ -757,10 +759,8 @@ section[id]{scroll-margin-top:70px}
     <p class="hero-sub hero-sub2"><strong>9 Line Tattoo® Brandon</strong> — black &amp; grey realism, custom sleeves, cover-ups, fine line and color. Right on S Parsons Ave.</p>
     <p class="trustline">Veteran-owned <span class="dot">•</span> U.S. Army, 82nd Airborne, 1-505 PIR <span class="dot">•</span> Iraq combat veteran</p>
     <div class="hero-ctas">
-      <a class="btn btn-red" href="#visit">Just Walk In — See Hours ↓</a>
-      <a class="btn btn-ghost" href="#book">Book Ahead — Free Consult</a>
-      <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&destination=315+S+Parsons+Ave,+Brandon,+FL+33511" target="_blank" rel="noopener">📍 Get Directions</a>
-      <a class="btn btn-ghost" href="tel:+18132303544">📞 Call (813) 230-3544</a>
+      <a class="btn btn-red" href="#book">Book Ahead — Free Consult</a>
+      <a class="btn btn-ghost" href="tel:+18132303544">📞 Call / Text (813) 230-3544</a>
     </div>
     <div class="badges" style="margin-top:22px">
       <span class="badge"><b>★</b> Veteran-Owned</span>
@@ -768,7 +768,7 @@ section[id]{scroll-margin-top:70px}
       <span class="badge">Free Consults — No Pressure</span>
       <span class="badge">Walk-Ins Welcome</span>
     </div>
-    <p class="fine hero-fine" style="margin-top:16px">T is booking <strong style="color:#fff">Jan / Feb</strong> right now. The crew books sooner — and walk-in chairs open up most days. No appointment needed for a consult, ever: walk in and we do it on the spot.</p>
+    <p class="fine hero-fine" style="margin-top:16px">T is booking <strong style="color:#fff">Feb / Mar</strong> right now. The crew books sooner. Brandon opens January 2027 — book ahead now and we’ll set your free consult for opening month.</p>
    </div>
     <figure id="heroPhoto" hidden>
       <img id="heroPhotoImg" alt="" width="1320" height="1980" decoding="async" loading="eager" fetchpriority="high">
@@ -792,11 +792,11 @@ section[id]{scroll-margin-top:70px}
   <div class="qs"><div class="num">03</div><div><h3>Deposit locks your date</h3><p>Like the plan? $200 with T · $100 with the crew — it comes off your tattoo. Then it's session day. <a href="#how">How it works ↓</a></p></div></div>
 </div></div>
 
-<!-- TODAY AT THE SHOP — same-day strip: honest, driven by the real hours.
-     No artist availability is named or invented — call/text to check who's in. -->
+<!-- OPENING STRIP (v29) — replaces the pre-opening "Today at the shop"
+     strip until Brandon opens in January 2027. -->
 <div style="background:var(--bg3);border-bottom:1px solid var(--line);padding:16px 0"><div class="wrap" style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between">
-  <div style="font-size:17px"><span class="open-pill" data-open-pill role="status" style="margin-right:10px"><span class="dotp" aria-hidden="true"></span><span data-open-text>Checking hours…</span></span><strong style="color:var(--ink)">Today at the shop:</strong> <span id="todayHours" style="color:var(--muted)">Walk-in chairs open up most days — first come, first served.</span> <span style="color:var(--muted)">Or just walk in — look around and we'll do your consult right then, no appointment needed. Want to know who's in first? That's a 30-second text.</span></div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-red btn-sm" href="sms:+18132303544">Text (813) 230-3544</a><a class="btn btn-ghost btn-sm" href="tel:+18132303544">Call the Shop</a><a class="btn btn-ghost btn-sm" href="https://www.google.com/maps/dir/?api=1&destination=315+S+Parsons+Ave,+Brandon,+FL+33511" target="_blank" rel="noopener">📍 Directions</a></div>
+  <div style="font-size:17px"><strong style="color:var(--ink)">Opening January 2027</strong> <span style="color:var(--muted)">— now booking consults for opening month. The consult form is how you get in line: send it, and we’ll reach out to set your consult time.</span></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-red btn-sm" href="#book">Book Ahead — Free Consult</a><a class="btn btn-ghost btn-sm" href="sms:+18132303544">Text (813) 230-3544</a></div>
 </div></div>
 
 <!-- SOCIAL PROOF — real numbers only: no invented review counts, no awards we didn't earn -->
@@ -1012,9 +1012,10 @@ section[id]{scroll-margin-top:70px}
   <div class="sec-head"><p class="kicker">Who's tattooing</p><h2>Pick your person — or let us match you</h2><p>T runs Brandon. The Riverview crew rotates through, so ask who's in when you book. And if you're staring at this list with no clue who fits your idea — that's fine. Come in for a free consult and we'll match you to the right chair. People do it every week.</p></div>
   <div class="artists">
     <article class="artist featured">
-      <span class="pill">Booking Jan / Feb</span>
+      <span class="pill">Booking Feb / Mar</span>
       <h3>T — Owner / Artist</h3><p class="role">Black &amp; grey realism · Sleeves · Cover-ups · Portraits</p>
       <p>U.S. Army, 82nd Airborne Division, 1-505 PIR, Iraq combat veteran. Large-scale custom work is his lane — full legs, backs and sleeves in black &amp; grey realism. Based in Brandon.</p>
+      <p>At Brandon from opening — book a consult now for opening month.</p>
       <p style="color:var(--ink)">If it belongs in a museum of war gods and chiefs, it's probably his chair.</p>
       <p>Deposit with T: <strong style="color:var(--ink)">$200</strong> · Portfolio: <a class="ig" href="https://www.instagram.com/artravieso_tattoo" target="_blank" rel="noopener">@artravieso_tattoo</a></p>
       <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-red btn-sm" href="#book" data-bookartist="t">Book a Consult with T</a><a class="btn btn-ghost btn-sm" href="#artist-t">View Profile &amp; Portfolio →</a></div>
@@ -1024,6 +1025,7 @@ section[id]{scroll-margin-top:70px}
       <span class="pill">New to 9 Line · Now Booking</span>
       <h3>Justin Giacobbi</h3><p class="role">"Coastie" · Neo-traditional</p>
       <p>New to the 9 Line Tattoo® crew — and co-lead at Riverview with Daniella while T runs Brandon. U.S. Coast Guard veteran. Bold lines, rich color, and his books are always open.</p>
+      <p>At Brandon from opening — book a consult now for opening month. Booking now at Riverview in the meantime.</p>
       <p style="color:var(--ink)">The new guy who's not new — he just came home to a crew he already knows.</p>
       <p>Deposit with Justin: <strong style="color:var(--ink)">$100</strong> · Portfolio: <a class="ig" href="https://www.instagram.com/xjgtattoosx" target="_blank" rel="noopener">@xjgtattoosx</a></p>
       <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-red btn-sm" href="#book" data-bookartist="justin">Book a Consult with Justin</a><a class="btn btn-ghost btn-sm" href="#artist-justin">View Profile →</a></div>
@@ -1032,6 +1034,7 @@ section[id]{scroll-margin-top:70px}
       <span class="pill">Booking Now · Riverview Co-Lead</span>
       <h3>Daniella Foster</h3><p class="role">"Elexus" · Fine line · Color · Black &amp; grey · Piercing</p>
       <p>The Riverview shop's strong producer and co-lead with Justin. Fine line, color and black &amp; grey work — and she's the shop's piercer, too. Books sooner than T.</p>
+      <p>At Brandon from opening — book a consult now for opening month. Booking now at Riverview in the meantime.</p>
       <p style="color:var(--ink)">Small, clean, precise — the fine-line hand clients drive across town for.</p>
       <p>Deposit with Daniella: <strong style="color:var(--ink)">$100</strong> · Portfolio: <a class="ig" href="https://www.instagram.com/elexus_tattoos" target="_blank" rel="noopener">@elexus_tattoos</a></p>
       <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-ghost btn-sm" href="#book" data-bookartist="elexus">Ask About Daniella</a><a class="btn btn-ghost btn-sm" href="#artist-elexus">View Profile →</a></div>
@@ -1039,7 +1042,8 @@ section[id]{scroll-margin-top:70px}
     <article class="artist">
       <span class="pill dark">Booking Now · Riverview</span>
       <h3>Ricardo</h3><p class="role">Black &amp; grey · Color</p>
-      <p>From the original Riverview location. Availability in Brandon rotates — call and we'll tell you who's in and when.</p>
+      <p>From the original Riverview location.</p>
+      <p>At Brandon from opening — book a consult now for opening month. Booking now at Riverview in the meantime.</p>
       <p style="color:var(--ink)">Black &amp; grey or color — bring the idea, he'll tell you which way it wants to go.</p>
       <p>Deposit with Ricardo: <strong style="color:var(--ink)">$100</strong> · Portfolio: <a class="ig" href="https://www.instagram.com/crwn_d_king" target="_blank" rel="noopener">@crwn_d_king</a></p>
       <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-ghost btn-sm" href="#book" data-bookartist="ricardo">Book with Ricardo</a><a class="btn btn-ghost btn-sm" href="#artist-ricardo">View Profile →</a></div>
@@ -1047,7 +1051,8 @@ section[id]{scroll-margin-top:70px}
     <article class="artist">
       <span class="pill dark">Booking Now · Riverview</span>
       <h3>Matt Eckenroth</h3><p class="role">Lettering · Illustrative</p>
-      <p>From the original Riverview location. Availability in Brandon rotates — call and we'll tell you who's in and when.</p>
+      <p>From the original Riverview location.</p>
+      <p>At Brandon from opening — book a consult now for opening month. Booking now at Riverview in the meantime.</p>
       <p style="color:var(--ink)">Got custom script or an illustrative piece in mind? That's his table.</p>
       <p>Deposit with Matt: <strong style="color:var(--ink)">$100</strong> · Portfolio: <a class="ig" href="https://www.instagram.com/cuzmatt" target="_blank" rel="noopener">@cuzmatt</a></p>
       <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-ghost btn-sm" href="#book" data-bookartist="matt">Book with Matt</a><a class="btn btn-ghost btn-sm" href="#artist-matt">View Profile →</a></div>
@@ -1088,7 +1093,7 @@ section[id]{scroll-margin-top:70px}
     <a class="ap-back" href="#artists">← Back to All Artists</a>
     <div class="ap-head">
       <div>
-        <span class="pill">Booking Jan / Feb</span>
+        <span class="pill">Booking Feb / Mar</span>
         <h2>T — Owner / Artist</h2>
         <p class="role" style="color:var(--accent);font-weight:700">Black &amp; grey realism · Sleeves · Cover-ups · Portraits</p>
         <p class="ap-meta">Founder of 9 Line Tattoo® and the artist leading Brandon. Veteran-owned — U.S. Army, 82nd Airborne Division, 1-505 PIR, Iraq combat veteran. His lane is large-scale black &amp; grey realism: portraits, sleeves, legs and backs planned as one piece and tattooed in sessions. If it belongs in a museum of war gods and chiefs, it's probably his chair. And no, he won't quote it over the phone — come in, talk it out, get a real price range at a free consult. That's the deal, and it's a fair one.</p>
@@ -1312,7 +1317,7 @@ section[id]{scroll-margin-top:70px}
       <div class="price-row"><span>Deposit — with T</span><b>$200</b></div>
       <div class="price-row"><span>Deposit — with the crew</span><b>$100</b></div>
       <div class="price-row"><span>Big pieces (sleeves, legs, backs)</span><b>By the session</b></div>
-      <p class="fine">About deposits, so there's no weirdness: they're nonrefundable because they lock your artist's whole day for you — that chair sits empty for anyone else, and the drawing starts before you arrive. Your deposit comes off the price of your tattoo. Life happens: reschedules are fine, up to two. A no-show with no word? We're done — that's the one hard rule.</p>
+      <p class="fine">About deposits, so there's no weirdness: they're nonrefundable because they lock your artist's whole day for you — that chair sits empty for anyone else, and the drawing starts before you arrive. Your deposit comes off the price of your tattoo. Life happens. Give us at least 24 hours’ notice and your deposit moves — up to two reschedules. No-show with no word: deposit’s gone.</p>
       <div class="sec-cta"><a class="btn btn-ghost" href="tel:+18132303544">Call (813) 230-3544</a></div>
     </div>
   </div>
@@ -1322,7 +1327,7 @@ section[id]{scroll-margin-top:70px}
 <section id="book" style="padding-top:10px"><div class="wrap">
   <div class="formwrap">
     <a id="bookBack" class="ap-back" href="#artists" style="display:none;margin-bottom:14px">← Back to artist page</a>
-    <div class="sec-head" style="margin-bottom:18px"><p class="kicker">Free · In person · No pressure</p><h2>Book your free consult</h2><p>Fastest route, honestly? Just walk in — look around and we do the consult right then, no appointment needed. This form is for folks who'd rather lock a time: drop your email, number and a line about your idea, we'll reach out and set that time, and you get your price range and plan in person. Not sure which artist you want? Pick "match me" — figuring that out is our job, not yours. Want it moving faster? Call or text right after you send this.</p></div>
+    <div class="sec-head" style="margin-bottom:18px"><p class="kicker">Free · In person · No pressure</p><h2>Book your free consult</h2><p>Fastest route, honestly? Just walk in — look around and we do the consult right then, no appointment needed. This form is for folks who'd rather lock a time: drop your name, number, email and a line about your idea — we’ll text or email you within one business day to set your consult time, and you get your price range and plan in person. Not sure which artist you want? Pick "match me" — figuring that out is our job, not yours. Want it moving faster? Call or text right after you send this.</p></div>
     <form id="consultForm" novalidate>
       <div class="row">
         <div><label for="fname">First name *</label><input id="fname" name="fname" autocomplete="name" required placeholder="Your name" aria-describedby="err-fname"><p class="field-err" id="err-fname">We just need your first name so we know who we're talking to.</p></div>
@@ -1332,14 +1337,14 @@ section[id]{scroll-margin-top:70px}
         <div><label for="email">Email *</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="you@example.com" aria-describedby="err-email"><p class="field-err" id="err-email">Add your email — we keep everything in one thread there, references included.</p></div>
       </div>
       <div class="row">
-        <div><label for="artist">Artist preference</label><select id="artist" name="artist"><option value="">No preference — match me</option><option>T (Booking Jan/Feb)</option><option>Justin Giacobbi</option><option>Daniella Foster</option><option>Ricardo</option><option>Matt Eckenroth</option><option>Crew / soonest available</option></select></div>
+        <div><label for="artist">Artist preference</label><select id="artist" name="artist"><option value="">No preference — match me</option><option>T (Booking Feb/Mar)</option><option>Justin Giacobbi</option><option>Daniella Foster</option><option>Ricardo</option><option>Matt Eckenroth</option><option>Crew / soonest available</option></select></div>
         <div><label for="style">Style</label><select id="style" name="style"><option value="">Pick a style</option><option>Black &amp; Grey Realism</option><option>Sleeve / Large-Scale</option><option>Cover-Up</option><option>Fine Line</option><option>Color</option><option>Portrait / Memorial</option><option>Not sure yet</option></select></div>
       </div>
       <div class="row">
         <div><label for="placement">Placement</label><input id="placement" name="placement" placeholder="e.g. Left forearm, outer calf"></div>
         <div><label for="size">Approx. size</label><input id="size" name="size" placeholder="e.g. About 6 inches, half sleeve"></div>
       </div>
-      <div><label for="idea">Your idea *</label><textarea id="idea" name="idea" required placeholder="Tell us the piece — subject, meaning, anything you want in it." aria-describedby="err-idea"></textarea><p class="field-err" id="err-idea">Give us one line about your idea — subject, placement, anything. Rough is fine.</p></div>
+      <div><label for="idea">Your idea *</label><textarea id="idea" name="idea" required placeholder="Tell us the piece — subject, meaning, anything you want in it." aria-describedby="err-idea"></textarea><p class="field-err" id="err-idea">Give us one line about your idea — subject, placement, anything. Rough is fine.</p><p class="fine" style="margin:6px 0 0">One rough line is fine — “small flower on my ankle, maybe 3 inches” is perfect.</p></div>
       <div>
         <label id="refLabel">Reference photos</label>
         <label class="ref-upload" for="refPhotos">
@@ -1363,7 +1368,7 @@ section[id]{scroll-margin-top:70px}
     </form>
     <div class="success" id="formSuccess" role="status">
       <h3 style="font-size:22px;margin-bottom:8px">Got it — you're in the queue ✓</h3>
-      <p style="color:var(--muted)">We'll reach out by email — check the address you gave us. Want to lock it faster?</p>
+      <p style="color:var(--muted)">We’ll text or email you within one business day to set your consult time. Want to lock it faster?</p>
       <p id="refSuccessNote" style="color:var(--muted);margin-top:10px;display:none"></p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
         <a class="btn btn-red" href="tel:+18132303544">📞 Tap to Call (813) 230-3544</a>
@@ -1375,21 +1380,19 @@ section[id]{scroll-margin-top:70px}
 
 <!-- EVENTS — dated and real: Black Friday gift cards + evergreen walk-ins. No fake countdowns. -->
 <section style="background:var(--bone);color:var(--ink)"><div class="wrap">
-  <div class="sec-head"><p class="kicker" style="color:var(--accent-dark)">Coming up — put it on the calendar</p><h2>Two reasons to swing by soon</h2></div>
+  <div class="sec-head"><p class="kicker" style="color:var(--accent-dark)">Coming up — put it on the calendar</p><h2>Two reasons to get in line now</h2></div>
   <div class="two">
     <div class="panel" style="background:var(--card-lt);border-color:var(--line-lt)">
-      <span class="pill">Every Day We're Open</span>
+      <span class="pill">From opening day</span>
       <h3>Walk-ins Welcome</h3>
-      <p style="color:var(--stone-text)">No appointment, no problem. Chairs open most days, first come, first served — walk in, look around, and we'll do your consult on the spot. Want a tattoo today too? If a chair's open, it's yours. Not sure who's in before you drive over? <strong style="color:var(--ink)">Text (813) 230-3544</strong> and we'll tell you straight.</p>
+      <p style="color:var(--stone-text)">From opening day — no appointment, no problem. Chairs open most days, first come, first served — walk in, look around, and we'll do your consult on the spot. Want a tattoo today too? If a chair's open, it's yours. Not sure who's in before you drive over? <strong style="color:var(--ink)">Text (813) 230-3544</strong> and we'll tell you straight.</p>
       <div class="sec-cta"><a class="btn btn-red" href="sms:+18132303544">Text Us — Who's In Today?</a></div>
     </div>
     <div class="panel" style="background:var(--card-lt);border-color:var(--line-lt)">
-      <span class="pill">Fri Nov 27 → Mon Nov 30</span>
-      <h3>Black Friday Gift Cards</h3>
-      <p style="color:var(--stone-text)">Know somebody who's been talking about a tattoo for a year? This shuts that conversation down: <strong style="color:var(--ink)">BF20 — $20 off a $100+ eGift card</strong> and <strong style="color:var(--ink)">BF50 — $50 off a $250+ eGift card</strong>, Black Friday through Cyber Monday only. They get the consult and the first session covered — you get to be the hero.</p>
-      <p style="color:var(--ink);font-weight:700;margin-top:12px" data-bf-live hidden>It's live right now — ends Monday, Nov 30.</p>
-      <p style="color:var(--stone-text);margin-top:12px" data-bf-count>Starts Friday, Nov 27 — <span data-bf-days>…</span> to go.</p>
-      <div class="sec-cta"><a class="btn btn-red" href="https://shop9linetattoo.com" target="_blank" rel="noopener">Grab a Gift Card ↗</a></div>
+      <span class="pill">Opening Month · January 2027</span>
+      <h3>Opening-Month Consults</h3>
+      <p style="color:var(--stone-text)">Brandon opens January 2027 — and the consult book for opening month is open right now. Send the free consult form, tell us the idea, and we’ll reach out to set your consult time. First in line gets first pick of opening-month chairs.</p>
+      <div class="sec-cta"><a class="btn btn-red" href="#book">Book Ahead — Free Consult</a></div>
     </div>
   </div>
 </div></section>
@@ -1401,8 +1404,7 @@ section[id]{scroll-margin-top:70px}
       <p class="kicker">Shop 9 Line Tattoo®</p>
       <h2 style="font-size:32px">Merch, artist lines &amp; gift cards</h2>
       <p style="color:var(--muted)">Can't sit for a tattoo yet — or just want to back your artist? Every artist has their own line on the shop, and buying their shirt puts money straight in their pocket, not just ours. Gift cards, shop tees, jewelry and aftercare live there too.</p>
-      <div class="codes"><span class="code">BF20 — $20 off $100+ eGift</span><span class="code">BF50 — $50 off $250+ eGift</span></div>
-      <p class="fine">Black Friday eGift codes run Fri Nov 27 → Cyber Monday Nov 30 only. Tattoo money never goes to waste — grab an eGift card for someone's next piece.</p>
+      <p class="fine">Gift cards — $25 to $250, good with any artist. Tattoo money never goes to waste — grab an eGift card for someone's next piece.</p>
       <p class="fine" style="margin-top:10px">Justin's line is designed and dropping soon — his shirt isn't on sale yet. Everyone else's line is reached from their artist page or the shop home below.</p>
     </div>
     <div>
@@ -1433,7 +1435,7 @@ section[id]{scroll-margin-top:70px}
   <details><summary>Can I just walk in today?</summary><p>Yes — that's the move, honestly. Walk in, look around, and we handle the rest right then: the consult happens during your visit, no appointment needed. Want a tattoo today too? Walk-in chairs open up most days, first come, first served. Want to know who's in before you drive over? Text us at (813) 230-3544 and we'll tell you straight.</p></details>
   <details><summary>Do I need an appointment for a consult?</summary><p>Nope. Consults are walk-in — come in during shop hours, look around, and we sit down and talk your piece out right then. Free, about 15–20 minutes, and you leave with a real price range. If you'd rather have a set time, book ahead with the form or a text — but you never have to.</p></details>
   <details><summary>Can you cover up this thing I regret?</summary><p>Usually, yes — but it depends on how dark and dense the old piece is, and anybody who promises sight-unseen is lying to you. Bring it in. We'll look at it in person and tell you honestly what will actually cover it, before you spend a dollar.</p></details>
-  <details><summary>Why do you need a deposit? Is it a scam thing?</summary><p>Not a scam thing — a calendar thing. Your deposit ($200 with T, $100 with the crew) locks your artist's whole day to you: that chair turns everyone else away, and your design gets drawn before you arrive. It's nonrefundable because of that, and it comes straight off the price of your tattoo — it's not extra. Reschedule if life happens (up to two times, no drama). Just ghost us with no word? Then we're done — that's the one rule we don't bend.</p></details>
+  <details><summary>Why do you need a deposit? Is it a scam thing?</summary><p>Not a scam thing — a calendar thing. Your deposit ($200 with T, $100 with the crew) locks your artist's whole day to you: that chair turns everyone else away, and your design gets drawn before you arrive. It's nonrefundable because of that, and it comes straight off the price of your tattoo — it's not extra. Give us at least 24 hours’ notice and your deposit moves — up to two reschedules. No-show with no word: deposit’s gone.</p></details>
   <details><summary>Can I bring somebody with me?</summary><p>Of course — bring your person. Moral support is half the fun of a consult, and for a first tattoo it settles the nerves. Just know the chair area stays work-focused on session day, and your artist makes the final call on space.</p></details>
   <details><summary>Will I see my design before tattoo day?</summary><p>Yes — your artist draws it custom for you, and you'll go over it together. It's your skin; there are no surprise reveals here.</p></details>
   <details><summary>How old do I have to be? What ID?</summary><p>Bring a valid government photo ID — you'll need it. Florida rules apply, and we'll confirm exactly what's needed for your age and your piece when you book.</p></details>
@@ -1444,7 +1446,7 @@ section[id]{scroll-margin-top:70px}
 
 <!-- VISIT -->
 <section id="visit" style="background:var(--bg2);border-top:1px solid var(--line)"><div class="wrap">
-  <div class="sec-head"><p class="kicker">Our Shop · Come see it in person</p><h2>315 S Parsons Ave, Brandon, FL</h2><p>Easy in, easy parking on S Parsons Ave — minutes from Riverview, Valrico and Tampa. Pop in just to look around and see the flash wall. People do it all the time; that's the point of a shop.</p><p style="margin-top:14px"><span class="open-pill" data-open-pill role="status"><span class="dotp" aria-hidden="true"></span><span data-open-text>Checking today's hours…</span></span></p></div>
+  <div class="sec-head"><p class="kicker">Our Shop · Come see it in person</p><h2>315 S Parsons Ave, Brandon, FL</h2><p>Easy in, easy parking on S Parsons Ave — minutes from Riverview, Valrico and Tampa. Pop in just to look around and see the flash wall. People do it all the time; that's the point of a shop.</p><p style="margin-top:10px"><strong style="color:var(--ink)">Opening January 2027</strong> — now booking consults for opening month.</p><p style="margin-top:14px"><span class="open-pill" data-open-pill role="status"><span class="dotp" aria-hidden="true"></span><span data-open-text>Checking today's hours…</span></span></p></div>
   <div class="visit">
     <div class="panel">
       <h3>Hours</h3>
@@ -1454,7 +1456,7 @@ section[id]{scroll-margin-top:70px}
         <tr data-days="6"><td>Saturday</td><td>11 AM – 6 PM</td></tr>
         <tr data-days="0"><td>Sunday</td><td>Closed</td></tr>
       </table>
-      <p style="color:var(--muted)">Walk-ins welcome · Appointments preferred</p>
+      <p style="color:var(--muted)">Walk-ins welcome · Consults on the spot</p>
     </div>
     <div class="panel">
       <h3>Location</h3>
@@ -1857,7 +1859,7 @@ var lbMedia = document.getElementById('lbMedia'), lbName = document.getElementBy
     lbHandle = document.getElementById('lbHandle'), lbCap = document.getElementById('lbCap'),
     lbBook = document.getElementById('lbBook'), lbIg = document.getElementById('lbIg'),
     lbMore = document.getElementById('lbMore');
-var BOOK_OPTION = { t:'T (Booking Jan/Feb)', justin:'Justin Giacobbi', elexus:'Daniella Foster', ricardo:'Ricardo', matt:'Matt Eckenroth' };
+var BOOK_OPTION = { t:'T (Booking Feb/Mar)', justin:'Justin Giacobbi', elexus:'Daniella Foster', ricardo:'Ricardo', matt:'Matt Eckenroth' };
 function setArtistPref(key){
   var sel = document.getElementById('artist');
   var want = BOOK_OPTION[key];
@@ -2202,58 +2204,10 @@ document.getElementById('consultForm').addEventListener('submit', function(e){
 </script>
 <script>
 /* ============================================================
-   FULL-SAUCE PASS (2026-11-07) — Black Friday banner + event
-   countdown, reviews carousel, scroll motion.
+   FULL-SAUCE PASS (2026-11-07) — reviews carousel, scroll motion.
+   (The Black Friday banner + countdown were removed in v29,
+   2026-12-14, after the Nov 27–30 promo ended.)
    ============================================================ */
-
-/* Black Friday — real window only: Fri Nov 27 → Mon Nov 30, 2026
-   (shop-local EST). Before: the banner counts down to the start
-   and the Events panel counts the days. During: both flip to
-   "live — ends Mon Nov 30" with the time left. After Dec 1 the
-   banner hides for good and the Events line goes quiet — the
-   panel itself stays as the standing gift-card explainer. */
-(function bfCountdown(){
-  var START = new Date('2026-11-27T00:00:00-05:00').getTime();
-  var END = new Date('2026-12-01T00:00:00-05:00').getTime();
-  var banner = document.getElementById('bfBanner');
-  var count = document.getElementById('bfCount');
-  var text = document.getElementById('bfText');
-  var evCount = document.querySelector('[data-bf-count]');
-  var evDays = document.querySelector('[data-bf-days]');
-  var evLive = document.querySelector('[data-bf-live]');
-  function pad(n){ return (n < 10 ? '0' : '') + n; }
-  function left(ms){
-    var s = Math.max(0, Math.floor(ms / 1000));
-    var d = Math.floor(s / 86400); s -= d * 86400;
-    var h = Math.floor(s / 3600); s -= h * 3600;
-    var m = Math.floor(s / 60); s -= m * 60;
-    return (d > 0 ? d + 'd ' : '') + pad(h) + ':' + pad(m) + ':' + pad(s);
-  }
-  function tick(){
-    var now = Date.now();
-    if(now >= END){
-      if(banner) banner.hidden = true;
-      if(evCount) evCount.hidden = true;
-      if(evLive) evLive.hidden = true;
-      return;
-    }
-    if(banner) banner.hidden = false;
-    if(now < START){
-      if(count) count.textContent = 'Starts in ' + left(START - now);
-      if(evDays){
-        var days = Math.ceil((START - now) / 86400000);
-        evDays.textContent = days + (days === 1 ? ' day' : ' days');
-      }
-    } else {
-      if(text) text.innerHTML = '<strong>It\'s on — Black Friday gift cards:</strong> <strong>BF20</strong> — $20 off $100+ eGift · <strong>BF50</strong> — $50 off $250+ eGift';
-      if(count) count.textContent = 'Ends Mon Nov 30 · ' + left(END - now) + ' left';
-      if(evCount) evCount.hidden = true;
-      if(evLive) evLive.hidden = false;
-    }
-    setTimeout(tick, 1000);
-  }
-  tick();
-})();
 
 /* Reviews carousel — the same three real Riverview Google reviews,
    one at a time: arrows, dots, swipe, plus a slow auto-advance that
