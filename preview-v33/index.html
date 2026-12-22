@@ -204,7 +204,7 @@ footer a:hover{color:var(--gold-hi)}
       <a class="btn btn-ghost" href="https://app.squareup.com/gift/QNF44AQP4Q8R6/order" target="_blank" rel="noopener">Gift Cards</a>
       <a class="btn btn-ghost" href="tel:+18132303544">Call / Text (813) 230-3544</a>
     </div>
-    <p style="margin:-22px 0 22px;max-width:560px;font-size:14px;color:var(--muted);text-shadow:0 1px 10px rgba(0,0,0,.9)">Gift cards are redeemable at both 9 Line Tattoo® locations (Riverview and Brandon) from January 2027.</p>
+    <p style="margin:-22px 0 22px;max-width:560px;font-size:14px;color:var(--muted);text-shadow:0 1px 10px rgba(0,0,0,.9)">Gift cards are good at Riverview right now — and at Brandon when we open in January 2027.</p>
     <div class="hours-card">
       <h3>Shop Hours — Starting January 2027</h3>
       <table>
@@ -329,7 +329,7 @@ footer a:hover{color:var(--gold-hi)}
       <div class="frow"><label for="idea">Your idea</label><textarea id="idea" name="idea" rows="4" placeholder="What are you thinking? Size, placement, style — whatever you've got." required></textarea></div>
       <div class="frow"><label for="attachment">Reference photos (optional)</label><input id="attachment" name="attachment" type="file" accept="image/*"></div>
       <div class="frow"><label for="attachment2" style="font-weight:400;text-transform:none;letter-spacing:0">Second photo (optional)</label><input id="attachment2" name="attachment2" type="file" accept="image/*"></div>
-      <div class="frow"><label for="attachment3" style="font-weight:400;text-transform:none;letter-spacing:0">Third photo (optional)</label><input id="attachment3" name="attachment3" type="file" accept="image/*"><p class="fhint">Screenshots, inspiration pics, a shot of the spot you're thinking — up to 3 photos, 10 MB total.</p></div>
+      <div class="frow"><label for="attachment3" style="font-weight:400;text-transform:none;letter-spacing:0">Third photo (optional)</label><input id="attachment3" name="attachment3" type="file" accept="image/*"><p class="fhint">Screenshots, inspiration pics, a shot of the spot you're thinking — up to 3 photos, and we'll shrink them for you. Sending can take a minute. If you get an error page, go back, remove the photos and send again — or text them to (813) 230-3544.</p></div>
       <div class="promise">✓ Free consult, no pressure — we reply within one business day to set your consult time.</div>
       <button id="submitBtn" class="btn btn-gold btn-submit" type="submit">Send — Book My Free Consult</button>
       <p id="formError" role="alert">Something didn't go through — check the fields and try again, or call/text us at (813) 230-3544.</p>
@@ -507,7 +507,7 @@ footer a:hover{color:var(--gold-hi)}
         <a href="#visit">Visit</a>
       </nav>
     </div>
-    <p class="fine">Veteran-owned — U.S. Army veteran owned and operated. · 315 S Parsons Ave, Brandon, FL 33511 · (813) 230-3544 · © 2026 9 Line Tattoo® · Gift cards redeemable at both locations (Riverview and Brandon) from January 2027</p>
+    <p class="fine">Veteran-owned — U.S. Army veteran owned and operated. · 315 S Parsons Ave, Brandon, FL 33511 · (813) 230-3544 · © 2026 9 Line Tattoo® · Gift cards good at Riverview right now — and at Brandon when we open in January 2027</p>
   </div>
 </footer>
 
@@ -526,33 +526,87 @@ document.querySelectorAll('[data-bookartist]').forEach(function(b){
     document.getElementById('book').scrollIntoView({behavior:'smooth'});
   });
 });
+/* Photo handling: FormSubmit's attachment path is slow and fragile with
+   full-size phone photos, so shrink each photo client-side (max 1600px long
+   edge, JPEG, ~400 KB target per photo, 1.5 MB total hard cap) and swap the
+   compressed file into the input before the standard multipart POST.
+   If shrinking fails or is unsupported, the original file stays and the
+   total cap still applies. */
+var PHOTO_IDS = ['attachment','attachment2','attachment3'];
+var PHOTO_TARGET = 400 * 1000, PHOTO_TOTAL_MAX = 1500 * 1000;
+
+function loadPhoto(file){
+  return new Promise(function(resolve, reject){
+    var url = URL.createObjectURL(file), img = new Image();
+    img.onload = function(){ URL.revokeObjectURL(url); resolve(img); };
+    img.onerror = function(){ URL.revokeObjectURL(url); reject(new Error('decode')); };
+    img.src = url;
+  });
+}
+function toJpeg(img, maxDim, quality){
+  var s = Math.min(1, maxDim / Math.max(img.naturalWidth, img.naturalHeight));
+  var c = document.createElement('canvas');
+  c.width = Math.max(1, Math.round(img.naturalWidth * s));
+  c.height = Math.max(1, Math.round(img.naturalHeight * s));
+  var ctx = c.getContext('2d');
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(0, 0, c.width, c.height);
+  ctx.drawImage(img, 0, 0, c.width, c.height);
+  return new Promise(function(resolve, reject){
+    c.toBlob(function(b){ b ? resolve(b) : reject(new Error('encode')); }, 'image/jpeg', quality);
+  });
+}
+async function shrinkPhoto(input){
+  var file = input.files && input.files[0];
+  if(!file || (file.type === 'image/jpeg' && file.size <= PHOTO_TARGET)) return;
+  try{
+    var img = await loadPhoto(file), blob;
+    var steps = [[1600,.8],[1600,.65],[1280,.65],[1024,.6]];
+    for(var i = 0; i < steps.length; i++){
+      blob = await toJpeg(img, steps[i][0], steps[i][1]);
+      if(blob.size <= PHOTO_TARGET) break;
+    }
+    if(blob.size >= file.size) return;
+    var dt = new DataTransfer();
+    dt.items.add(new File([blob], file.name.replace(/\.[^.]*$/, '') + '.jpg', {type:'image/jpeg'}));
+    input.files = dt.files;
+  }catch(ex){ /* keep the original; the total check below still applies */ }
+}
+
 document.getElementById('consultForm').addEventListener('submit', function(e){
   var f = e.target, err = document.getElementById('formError');
+  var btn = document.getElementById('submitBtn');
+  if(btn.disabled){ e.preventDefault(); return; }
   var name = f.fname.value.trim(), phone = f.phone.value.trim(),
       email = f.email.value.trim(), idea = f.idea.value.trim();
   if(!err.getAttribute('data-default')){ err.setAttribute('data-default', err.textContent); }
-  if(!name || !phone || !email || !idea || email.indexOf('@') < 0){ e.preventDefault(); err.textContent = err.getAttribute('data-default'); err.style.display='block'; return; }
-  var total = 0;
-  ['attachment','attachment2','attachment3'].forEach(function(id){
-    var input = document.getElementById(id);
-    if(input && input.files && input.files[0]){ total += input.files[0].size; }
-  });
-  if(total > 10 * 1000 * 1000){
-    e.preventDefault();
-    err.textContent = 'Your photos are too large (10 MB total max). Please send fewer or smaller photos and try again.';
-    err.style.display='block';
-    return;
+  if(!name || !phone || !email || !idea || email.indexOf('@') < 0){
+    e.preventDefault(); err.textContent = err.getAttribute('data-default'); err.style.display='block'; return;
   }
-  err.style.display='none';
-  /* Standard FormSubmit POST (multipart) so reference photos can ride along —
-     the AJAX endpoint does not accept file uploads. Hidden fields carry the
-     same params the AJAX version sent; _next returns the visitor here with
-     ?sent=1 and the handler below shows the same success message. */
+  err.style.display = 'none';
   document.getElementById('fSubject').value = 'New Brandon consult request — ' + name;
   document.getElementById('fReplyto').value = email;
-  var btn = document.getElementById('submitBtn');
+
+  var inputs = PHOTO_IDS.map(function(id){ return document.getElementById(id); });
+  var hasPhotos = inputs.some(function(i){ return i.files && i.files.length; });
   btn.disabled = true;
-  btn.textContent = 'Sending…';
+  if(!hasPhotos){ btn.textContent = 'Sending…'; return; }
+
+  e.preventDefault();
+  btn.textContent = 'Preparing photos…';
+  (async function(){
+    for(var n = 0; n < inputs.length; n++){ await shrinkPhoto(inputs[n]); }
+    var total = inputs.reduce(function(sum, i){ return sum + (i.files[0] ? i.files[0].size : 0); }, 0);
+    if(total > PHOTO_TOTAL_MAX){
+      btn.disabled = false;
+      btn.textContent = 'Send — Book My Free Consult';
+      err.textContent = 'We couldn’t shrink your photos enough. Remove them and text them to (813) 230-3544 instead.';
+      err.style.display = 'block';
+      return;
+    }
+    btn.textContent = 'Sending… this can take a minute';
+    f.submit();
+  })();
 });
 /* restore the button if the visitor comes back with the Back button */
 window.addEventListener('pageshow', function(){
